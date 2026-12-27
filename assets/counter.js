@@ -2,7 +2,7 @@
    Sends each page view to a private Google Sheet. No cookies, no names, no IP addresses.
    Open the website once with ?mine at the end of its address to stop counting your own device (?notmine to undo).
 */
-const COUNTER = '';
+const COUNTER = 'https://script.google.com/macros/s/AKfycbyy-_Stt75nlYHRB6cP4ft6WAPQjW5POpt89gkFEWfD6dRv2693JhCpcdDC9cAg31Ai/exec';
 (() => {
   const ask = new URLSearchParams(location.search);
   try { if (ask.has('mine')) { localStorage.setItem('dont-count', '1'); alert('Your visits from this device are no longer counted.'); } if (ask.has('notmine')) localStorage.removeItem('dont-count'); if (localStorage.getItem('dont-count')) return; } catch {}
