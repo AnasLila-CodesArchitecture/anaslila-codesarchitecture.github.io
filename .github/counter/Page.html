@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Website visits</title>
+<style>
+:root{color-scheme:dark;--bg:#0A1119;--card:#101B26;--line:#22364A;--ink:#F1F6FA;--ink2:#C3D0DB;--ink3:#93A5B4;--bar:#4A90B8;--link:#8CC8EC}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif;padding:28px clamp(16px,4vw,48px) 60px}
+main,form{max-width:1180px;margin:0 auto}[hidden]{display:none!important}h1{font:400 38px/1.1 "Cormorant Garamond",Georgia,serif}h2{font-size:17px;font-weight:600;line-height:1.3}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:1px solid var(--line);border-radius:6px;min-height:40px;padding:0 14px;color:var(--ink2)}button:hover{border-color:var(--link);color:var(--ink)}
+button[aria-pressed=true]{background:#1E3A50;color:var(--ink);border-color:#1E3A50}:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}.sub{color:var(--ink3);font-size:15px}.set{display:flex;flex-wrap:wrap;gap:8px}
+.note{background:#1E3A50;padding:12px 16px;border-radius:6px;margin-bottom:18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:18px}
+.tile{background:var(--card);padding:16px 18px}.tile p{color:var(--ink2);font-size:15px}.tile strong{display:block;font-size:32px;font-weight:600;line-height:1.25}.tile span{color:var(--ink3);font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px 20px;min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px;margin-top:18px}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.head button{min-height:32px;padding:0 10px;font-size:14px}.sub2{color:var(--ink3);font-size:14px;margin:-8px 0 12px}
+#chart{position:relative}#chart svg{display:block;width:100%;height:240px}#chart text{fill:var(--ink3);font-size:13px}#chart rect.b{fill:var(--bar)}#chart rect.hit{fill:transparent}#chart g:hover rect.b{fill:var(--link)}
+.tip{position:absolute;pointer-events:none;background:#04070B;border:1px solid var(--line);border-radius:6px;padding:7px 11px;font-size:14px;line-height:1.4;white-space:nowrap;transform:translate(-50%,-100%)}.tip b{display:block;font-size:16px}
+.rows{display:grid;gap:9px}.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px}.r span:first-child{overflow-wrap:anywhere}.r b{font-weight:600;font-variant-numeric:tabular-nums}.r i{grid-column:1/-1;height:6px;background:#1A2A3A;border-radius:0 3px 3px 0}.r i::before{content:"";display:block;height:100%;width:var(--w);min-width:2px;background:var(--bar);border-radius:0 3px 3px 0}
+.empty{color:var(--ink3);font-size:15px}table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line)}td:not(:first-child),th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.scroll{max-height:300px;overflow:auto}
+form{max-width:380px;padding-top:14vh;display:grid;gap:14px}input{width:100%;min-height:46px;background:#060B11;border:1px solid #3A566E;border-radius:6px;padding:0 12px}form button{background:#1E3A50;color:var(--ink);min-height:46px}.err{color:#FFB4A6}
+footer{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;color:var(--ink3);font-size:14px}footer a{color:var(--link)}footer p{flex:1 1 420px}
+</style></head><body>
+<p id="wait" class="sub">Loading your numbers…</p>
+<main id="main" hidden>
+<p class="note" id="sample" hidden><b>Sample data.</b> These numbers are invented to show the layout. Your real visits replace them once the site is online.</p>
+<header><div><h1>Website visits</h1><p class="sub" id="range"></p></div><div class="set" id="set" role="group" aria-label="Period"><button data-d="7">7 days</button><button data-d="30">30 days</button><button data-d="90">90 days</button><button data-d="365">12 months</button></div></header>
+<div class="tiles" id="tiles"></div>
+<section><div class="head"><h2 id="ct"></h2><button id="tbl" aria-pressed="false">Table</button></div><div id="chart"></div></section>
+<div class="grid" id="grid"></div>
+<footer><p>A visit is one arrival from outside the website. Returning visitors count again, because the counter doesn't recognise people. It uses no cookies and stores no names or IP addresses. Only your Google account can open this page.</p><a href="https://anaslila-codesarchitecture.github.io/?mine" target="_blank">Don't count this device</a></footer>
+</main>
+<script>
+const NAMES={"name": "Landing page", "academia": "Academia", "research": "Research", "teaching": "Teach", "practice": "Practice", "bio": "Profile", "research-overview": "Research Overview", "research-climate-neighborhood": "Climate Responsive Neighbourhood Design", "research-earthen-3d": "3D Printed Earthen Material", "research-msme-comfort": "MSME Thermal Comfort Optimisation Project", "teach": "Teaching", "teaching-design-studio": "Design Studio", "teaching-design-research": "Design Research", "teaching-computational-masters": "Computational Methods of Architecture Masters", "teaching-pg-supervision": "PG Supervision", "teaching-physical-computing": "Physical Computing", "practice-overview": "Practice", "el-max": "El-Max District Competition", "commercial": "Commercial & Entertainment Complex", "smart-schools": "Egyptian Smart Schools Prototypes Competition", "beirut": "House of Arts & Cultures Competition", "elearning": "Egyptian E-learning University Competition", "ramses-square": "Ramses Square Competition", "king-faisal": "King Faisal University Hospital", "home": "Name with branches"},ROUTES={};
+const $=i=>document.getElementById(i),SAMPLE=!window.google?.script;let days=30,data=null,table=false;
+const SRC=[[/google\./,'Google'],[/bing\.com/,'Bing'],[/duckduckgo/,'DuckDuckGo'],[/linkedin|lnkd\.in/,'LinkedIn'],[/chatgpt|openai/,'ChatGPT'],[/perplexity/,'Perplexity'],[/claude\.ai/,'Claude'],[/gemini/,'Gemini'],[/copilot/,'Copilot'],[/uwe\.ac\.uk/,'UWE Bristol'],[/scholar\.google/,'Google Scholar'],[/^direct$/,'Typed in or unknown']];
+const AI=['ChatGPT','Perplexity','Claude','Gemini','Copilot'];
+const src=s=>/scholar\.google/.test(s)?'Google Scholar':/gemini\.google/.test(s)?'Gemini':(SRC.find(([r])=>r.test(s))||[0,s])[1];
+let ZONES={};fetch('https://anaslila-codesarchitecture.github.io/assets/zones.json').then(r=>r.json()).then(z=>{ZONES=z;data&&draw()}).catch(()=>{});
+const place=z=>{try{return ZONES[z]?new Intl.DisplayNames('en-GB',{type:'region'}).of(ZONES[z]):z?z.split('/').pop().replace(/_/g,' '):'Unknown'}catch{return'Unknown'}};
+const nf=n=>n.toLocaleString('en-GB'),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const add=(t,n)=>{const d=new Date(t+'T12:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const nice=t=>new Date(t+'T12:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+function load(){
+  if(SAMPLE){data=sample();return draw()}
+  google.script.run.withSuccessHandler(d=>{data=d;draw()}).withFailureHandler(()=>{$('wait').hidden=false;$('wait').textContent='The numbers could not be read. Reload the page in a minute.'}).getNumbers(days);
+}
+const sum=(f)=>data.rows.reduce((s,r)=>s+(f(r)?r.n:0),0);
+function draw(){
+  $('wait').hidden=true;$('main').hidden=false;$('sample').hidden=!SAMPLE;
+  const end=data.today,start=add(end,1-days),now=r=>r.day>=start,before=r=>r.day<start;
+  $('range').textContent=`${nice(start)} to ${nice(end)}, UK time`;
+  document.querySelectorAll('#set button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===days));
+  const isAI=r=>r.kind==='visit'&&AI.includes(src(r.source)),tile=(l,f,x)=>{const n=sum(r=>now(r)&&f(r)),p=sum(r=>before(r)&&f(r)),d=n-p;return `<div class="tile"><p>${l}</p><strong>${nf(n)}</strong><span>${x||(p?`${d<0?'−':'+'}${nf(Math.abs(d))} on the previous ${days===365?'12 months':days+' days'}`:'No earlier numbers yet')}</span></div>`};
+  $('tiles').innerHTML=tile('Visits',r=>r.kind==='visit')+tile('Pages opened',r=>r.kind==='view')+tile('Visits from AI assistants',isAI)+tile('CV downloads',r=>r.kind==='click'&&r.page==='CV')+`<div class="tile"><p>Today</p><strong>${nf(sum(r=>r.kind==='visit'&&r.day===end))}</strong><span>visits so far</span></div>`;
+  const step=days===365?7:1,n=Math.ceil(days/step),B=[...Array(n)].map((_,i)=>{const b=add(end,-(n-1-i)*step),a=add(b,1-step);return{a,b,v:0,p:0}});
+  for(const r of data.rows)if(now(r)&&(r.kind==='visit'||r.kind==='view')){const i=n-1-Math.floor(Math.round((Date.parse(end)-Date.parse(r.day))/864e5)/step);if(B[i])B[i][r.kind==='visit'?'v':'p']+=r.n}
+  $('ct').textContent=step===7?'Visits per week':'Visits per day';chart(B,step);
+  const list=(f,k)=>{const m={};for(const r of data.rows)if(now(r)&&f(r)){const x=k(r);m[x]=(m[x]||0)+r.n}return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const visit=r=>r.kind==='visit',card=(t,s,l,none)=>{const k=l.length===9?9:8,top=l.slice(0,k),rest=l.slice(k).reduce((s,x)=>s+x[1],0);if(rest)top.push([`${l.length-8} others`,rest]);const M=Math.max(...top.map(x=>x[1]),1);return `<section><div class="head"><h2>${t}</h2></div>${s?`<p class="sub2">${s}</p>`:''}${top.length?`<div class="rows">${top.map(([a,b])=>`<div class="r"><span>${esc(a)}</span><b>${nf(b)}</b><i style="--w:${b/M*100}%"></i></div>`).join('')}</div>`:`<p class="empty">${none}</p>`}</section>`};
+  $('grid').innerHTML=card('Most opened pages','',list(r=>r.kind==='view',r=>NAMES[r.page]||r.page),'No pages opened yet.')+card('Where visits come from','',list(visit,r=>src(r.source)),'No visits yet.')
+   +card('Countries','Estimated from each visitor\'s time zone.',list(visit,r=>place(r.place)),'No visits yet.')
+   +card('Links clicked','',list(r=>r.kind==='click',r=>r.page),'No clicks on CV, LinkedIn, Email or papers yet.')+card('Devices','',list(visit,r=>r.device||'Unknown'),'No visits yet.');
+}
+function chart(B,step){
+  const el=$('chart');$('tbl').setAttribute('aria-pressed',table);const label=b=>step===7?`${nice(b.a)} to ${nice(b.b)}`:nice(b.b);
+  if(table){el.innerHTML=`<div class="scroll" tabindex="0"><table><tr><th>${step===7?'Week':'Day'}</th><th>Visits</th><th>Pages opened</th></tr>${B.slice().reverse().map(b=>`<tr><td>${label(b)}</td><td>${nf(b.v)}</td><td>${nf(b.p)}</td></tr>`).join('')}</table></div>`;return}
+  const W=Math.max(280,el.clientWidth),H=240,L=38,T=14,D=26,max=Math.max(...B.map(b=>b.v),1),raw=max/3,p=10**Math.floor(Math.log10(raw)),s=Math.max(1,[1,2,5,10].find(k=>k*p>=raw)*p),top=Math.ceil(max/s)*s,y=v=>T+(H-T-D)*(1-v/top),bw=(W-L)/B.length,w=Math.min(24,Math.max(2,bw-2));let g='';
+  for(let v=0;v<=top;v+=s)g+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#1C2D3D':'#3A566E'}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${nf(v)}</text>`;
+  const every=Math.ceil(B.length/(W<560?4:8));
+  B.forEach((b,i)=>{const x=L+i*bw,h=y(0)-y(b.v),r=Math.min(4,w/2,h),X=x+(bw-w)/2,Y=y(b.v);g+=`<g data-i="${i}"><rect class="hit" x="${x}" y="${T}" width="${bw}" height="${H-T-D}"/>${b.v?`<path class="b" fill="#4A90B8" d="M${X},${y(0)}V${Y+r}Q${X},${Y} ${X+r},${Y}H${X+w-r}Q${X+w},${Y} ${X+w},${Y+r}V${y(0)}Z"/>`:''}</g>`;
+    if((B.length-1-i)%every===0)g+=`<text x="${Math.min(W-24,x+bw/2)}" y="${H-6}" text-anchor="middle">${nice(b.b)}</text>`});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${$('ct').textContent}. Use the Table button for the numbers.">${g}</svg><div class="tip" hidden></div>`;
+  const tip=el.querySelector('.tip');el.onpointermove=e=>{const t=e.target.closest('g[data-i]');if(!t){tip.hidden=true;return}const b=B[t.dataset.i],x=L+(+t.dataset.i+.5)*bw;tip.hidden=false;tip.innerHTML=`<b>${nf(b.v)} ${b.v===1?'visit':'visits'}</b>${nf(b.p)} pages opened<br>${label(b)}`;tip.style.left=Math.max(80,Math.min(W-80,x))+'px';tip.style.top=Math.max(76,y(b.v)-8)+'px'};el.onpointerleave=()=>tip.hidden=true;
+}
+$('set').onclick=e=>{if(e.target.dataset.d){days=+e.target.dataset.d;load()}};$('tbl').onclick=()=>{table=!table;draw()};addEventListener('resize',()=>data&&!$('main').hidden&&draw());
+function sample(){let a=7;const R=()=>{a=a*16807%2147483647;return a/2147483647},pick=(o)=>{let t=R()*Object.values(o).reduce((x,y)=>x+y);for(const k in o)if((t-=o[k])<0)return k},rows=[],today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'}),P={name:30,'research-earthen-3d':16,'research-overview':13,'teaching-design-studio':10,bio:12,'research-climate-neighborhood':9,'el-max':6,beirut:5,'king-faisal':5,teach:4,commercial:3},S={'google.com':34,'linkedin.com':26,direct:18,'chatgpt.com':7,'people.uwe.ac.uk':6,'perplexity.ai':3,'bing.com':4,'scholar.google.com':3},C={'Europe/London':40,'Africa/Cairo':18,'Asia/Dubai':9,'Asia/Riyadh':8,'America/New_York':7,'Europe/Berlin':5,'Europe/Rome':4,'Asia/Bahrain':3,'Asia/Kolkata':4},D={Computer:62,Phone:34,Tablet:4};
+  for(let d=days*2-1;d>=0;d--){const day=add(today,-d),n=Math.round((days*2-d)/(days*2)*9+R()*7);for(let i=0;i<n;i++){rows.push({day,kind:'visit',page:'name',source:pick(S),place:pick(C),device:pick(D),n:1});for(let k=0;k<1+R()*4;k++)rows.push({day,kind:'view',page:pick(P),source:'',n:1});if(R()<.09)rows.push({day,kind:'click',page:pick({CV:5,LinkedIn:3,Email:2,Paper:2}),source:'',n:1})}}return{today,days,rows}}
+load();
+</script></body></html>
