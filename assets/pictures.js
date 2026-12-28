@@ -4,9 +4,10 @@ const PICS = {
     [{"src": "/images/research-climate-neighborhood-1.gif", "w": 508, "h": 290, "alt": "Annual solar radiation simulation of a compact neighbourhood in Aswan, Egypt, beside its grey massing model"}]
   ] },
   "research-earthen-3d": { "layout": "side", "rows": [
-    [{"src": "/images/research-earthen-3d-1.webp", "w": 453, "h": 605, "alt": "3D-printed cob prototype with stacked, curved layers"}],
-    [{"src": "/images/research-earthen-3d-2.webp", "w": 454, "h": 605, "alt": "Measuring the height of printed cob layers with a ruler"}],
-    [{"src": "/images/research-earthen-3d-3.webp", "w": 453, "h": 604, "alt": "Robot arm in the workshop above a freshly printed cob form"}]
+    [{"src": "/images/research-earthen-3d-1.webp", "w": 1230, "h": 1080, "alt": "Printed cob prototype with a curved wall"}],
+    [{"src": "/images/research-earthen-3d-2.webp", "w": 1039, "h": 1176, "alt": "Printed cob prototype of a window frame"}],
+    [{"src": "/images/research-earthen-3d-3.webp", "w": 1180, "h": 760, "alt": "Design for a self-shading cob wall with diamond openings", "original": "/images/research-earthen-3d-3-original.webp"},
+     {"src": "/images/research-earthen-3d-4.webp", "w": 1200, "h": 766, "alt": "Simulation of the robot arm following the printing path", "original": "/images/research-earthen-3d-4-original.webp"}]
   ] },
   "research-msme-comfort": { "layout": "rows", "rows": [
     [{"src": "/images/research-msme-comfort-1.webp", "w": 1500, "h": 607, "alt": "Energy model and thermal zones of a small industrial building in Egypt, beside a photo of the workplace"}]
